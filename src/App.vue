@@ -39,7 +39,12 @@ watch(stage, () => {
         :total-kopecks="summary.totalKopecks"
       />
     </div>
-    <OrderItems v-model:filter="filter" :items="visibleItems" :summary="summary" />
+    <OrderItems
+      v-model:filter="filter"
+      :items="visibleItems"
+      :has-invoice="order.invoice !== null"
+      :summary="summary"
+    />
   </main>
 </template>
 

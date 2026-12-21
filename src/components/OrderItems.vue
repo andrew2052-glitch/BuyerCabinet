@@ -8,6 +8,7 @@ import BaseBadge from './BaseBadge.vue'
 defineProps<{
   items: readonly OrderItem[]
   summary: ReturnType<typeof summarizeOrder>
+  hasInvoice: boolean
   filter: ItemFilter
 }>()
 defineEmits<{ 'update:filter': [value: ItemFilter] }>()
@@ -81,7 +82,9 @@ const filters = [
               <span class="label">Отгрузка</span>{{ item.shippingEta ?? 'Срок уточняется' }}
             </td>
           </template>
-          <td v-else colspan="3" class="full pending">Цена и срок уточняются. В счёт не входит.</td>
+          <td v-else colspan="3" class="full pending">
+            Цена и срок уточняются.<template v-if="hasInvoice"> В счёт не входит.</template>
+          </td>
         </tr>
       </tbody>
     </table>
