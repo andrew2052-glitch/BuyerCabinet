@@ -58,7 +58,8 @@ header {
   }
   @media (max-width: 420px) {
     .container {
-      font-size: 1rem;
+      min-height: 58px;
+      font-size: clamp(0.875rem, 4.3vw, 1rem);
       gap: 6px;
     }
     svg {

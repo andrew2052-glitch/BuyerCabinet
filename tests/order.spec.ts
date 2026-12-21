@@ -61,8 +61,9 @@ test('длинные названия и суммы помещаются на г
 }, testInfo) => {
   await page.goto('/')
   await expect(page.locator('tbody tr')).toHaveCount(10)
+  await page.evaluate(() => document.fonts.ready.then(() => true))
   for (const width of testInfo.project.name === 'mobile'
-    ? [320, 375, 520, 768]
+    ? [320, 375, 409, 410, 520, 521, 768]
     : [929, 930, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 })
     expect(
@@ -119,4 +120,27 @@ test('демо меняет предложение и доступность с�
   await expect(pdf).toBeVisible()
   await expect(page.getByText('131 786 ₽')).toBeVisible()
   await expect(rows.last()).toContainText('Ожидает подбора')
+})
+
+test('с клавиатуры доступны реквизиты, счёт и фильтры', async ({ page }) => {
+  await page.goto('/')
+  const demo = page.getByRole('combobox')
+  await expect(demo).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(demo).toBeFocused()
+  await page.keyboard.press('Tab')
+  const details = page.locator('summary')
+  await expect(details).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('buyer@example.com')).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: /Скачать счёт/ })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Space')
+  await expect(page.getByRole('button', { name: /Подобраны/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.locator('tbody tr')).toHaveCount(9)
 })

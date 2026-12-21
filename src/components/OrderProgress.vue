@@ -101,7 +101,15 @@ li {
 p {
   color: var(--muted);
 }
-@media (max-width: 520px) {
+@media (min-width: 410px) and (max-width: 520px) {
+  ol {
+    margin-inline: -10px;
+  }
+  li {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 409px) {
   ol {
     grid-template-columns: 1fr;
   }
@@ -109,7 +117,7 @@ p {
     display: flex;
     gap: 10px;
     align-items: center;
-    padding: 5px 0;
+    padding: 3px 0;
     span {
       margin: 0;
       width: 22px;
@@ -117,8 +125,8 @@ p {
     }
     & + &::before {
       left: 10px;
-      top: -6px;
-      height: 12px;
+      top: -4px;
+      height: 8px;
       width: 2px;
     }
   }

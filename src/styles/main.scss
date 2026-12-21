@@ -8,7 +8,8 @@
   --inset: clamp(16px, 2.2vw, 28px);
   --gap: clamp(14px, 2vw, 24px);
   font:
-    100%/1.5 system-ui,
+    100%/1.5 'Inter Variable',
+    system-ui,
     sans-serif;
   color: var(--ink);
   background: #fafbfe;
@@ -35,9 +36,11 @@ h2 {
   letter-spacing: -0.035em;
 }
 h1 {
+  font-weight: 780;
   font-size: clamp(1.65rem, 4vw, 2.75rem);
 }
 h2 {
+  font-weight: 740;
   font-size: clamp(1.25rem, 2.3vw, 1.65rem);
 }
 button,
@@ -53,4 +56,18 @@ summary {
 .container {
   width: min(1200px, 100% - 2 * var(--inset));
   margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  summary,
+  a,
+  label,
+  summary svg {
+    transition:
+      color 150ms,
+      background-color 150ms,
+      border-color 150ms,
+      transform 150ms;
+  }
 }

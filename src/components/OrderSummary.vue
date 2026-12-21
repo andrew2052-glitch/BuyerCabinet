@@ -57,7 +57,8 @@ h2 {
   font-size: clamp(1.125rem, 2vw, 1.375rem);
 }
 strong {
-  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 760;
+  font-size: clamp(2rem, 3.6vw, 2.625rem);
   letter-spacing: -0.04em;
   line-height: 1.2;
 }

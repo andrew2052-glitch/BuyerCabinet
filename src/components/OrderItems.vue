@@ -178,6 +178,12 @@ small {
     font-size: 0.875rem;
     line-height: 1.25;
     min-height: 44px;
+    &:first-child {
+      white-space: nowrap;
+    }
+    @media (max-width: 400px) {
+      font-size: 0.8125rem;
+    }
   }
   table {
     display: block;
@@ -219,6 +225,7 @@ small {
   }
   .numeric {
     font-size: 0.875rem;
+    font-weight: 550;
   }
   td:nth-child(3) {
     text-align: left;

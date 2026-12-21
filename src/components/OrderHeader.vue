@@ -32,10 +32,11 @@ defineProps<{ order: Order }>()
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  gap: 0 16px;
   align-items: baseline;
 }
 strong {
+  font-weight: 550;
   font-size: clamp(1rem, 2vw, 1.25rem);
 }
 summary {
