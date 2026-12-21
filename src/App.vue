@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import order from '../materials/order.json'
+import { initialOrder as order } from '@/data/order'
 import { Package } from 'lucide-vue-next'
 </script>
 
