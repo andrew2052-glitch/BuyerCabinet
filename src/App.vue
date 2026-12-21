@@ -2,11 +2,12 @@
 import { Package } from 'lucide-vue-next'
 import { initialOrder } from '@/data/order'
 import { useOrder } from '@/composables/useOrder'
+import OrderItems from '@/components/OrderItems.vue'
 import OrderHeader from '@/components/OrderHeader.vue'
 import OrderProgress from '@/components/OrderProgress.vue'
 import OrderSummary from '@/components/OrderSummary.vue'
 
-const { order, summary } = useOrder(initialOrder)
+const { order, summary, filter, visibleItems } = useOrder(initialOrder)
 </script>
 
 <template>
@@ -28,6 +29,7 @@ const { order, summary } = useOrder(initialOrder)
         :total-kopecks="summary.totalKopecks"
       />
     </div>
+    <OrderItems v-model:filter="filter" :items="visibleItems" :summary="summary" />
   </main>
 </template>
 
