@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { stages } from '@/data/stages'
 import { computed } from 'vue'
 import { Check } from 'lucide-vue-next'
 import type { ProcessingStage } from '@/types/order'
@@ -6,35 +7,13 @@ import BaseCard from './BaseCard.vue'
 import BaseBadge from './BaseBadge.vue'
 
 const props = defineProps<{ stage: ProcessingStage; matched: number; total: number }>()
-const stages = {
-  received: [
-    'Получена',
-    'Заявка получена',
-    'Скоро начнём подбор. От вас пока ничего не требуется.',
-  ],
-  processing: [
-    'Подбор',
-    'Подбираем товары',
-    'Уточняем цены и сроки. От вас пока ничего не требуется.',
-  ],
-  ready: [
-    'Предложение',
-    'Предложение готово',
-    'Проверьте товары, цены и сроки перед согласованием.',
-  ],
-  approved: [
-    'Согласована',
-    'Заявка согласована',
-    'Состав заказа подтверждён. Сроки отгрузки указаны у товаров.',
-  ],
-} satisfies Record<ProcessingStage, string[]>
 const current = computed(() => Object.keys(stages).indexOf(props.stage))
 </script>
 
 <template>
   <BaseCard aria-labelledby="progress">
     <div class="heading">
-      <h2 id="progress">{{ stages[stage][1] }}</h2>
+      <h2 id="progress" aria-live="polite">{{ stages[stage].title }}</h2>
       <BaseBadge tone="accent">{{ matched }} из {{ total }}</BaseBadge>
     </div>
     <ol aria-label="Этапы обработки">
@@ -47,14 +26,14 @@ const current = computed(() => Object.keys(stages).indexOf(props.stage))
         <span
           ><Check v-if="index < current" :size="16" :stroke-width="3" aria-hidden="true"
         /></span>
-        {{ step[0] }}
+        {{ step.label }}
       </li>
     </ol>
     <p>
       {{
         stage === 'processing' && total - matched === 1
           ? 'Уточняем последнюю позицию. От вас пока ничего не требуется.'
-          : stages[stage][2]
+          : stages[stage].hint
       }}
     </p>
   </BaseCard>

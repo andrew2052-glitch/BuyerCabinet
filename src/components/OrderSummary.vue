@@ -27,7 +27,7 @@ function positions(count: number) {
         }}<template v-if="matched"> за {{ matched }} {{ positions(matched) }}</template>
       </h2>
       <BaseBadge v-if="order.paymentStatus === 'unpaid'" tone="warning">Не оплачен</BaseBadge>
-      <BaseBadge v-else-if="order.paymentStatus === 'paid'" tone="success">Оплачен</BaseBadge>
+      <BaseBadge v-else-if="order.paymentStatus === 'paid'" tone="success">Оплачено</BaseBadge>
     </div>
     <div>
       <strong v-if="totalKopecks !== null">{{ formatMoney(totalKopecks) }}</strong>
@@ -40,6 +40,7 @@ function positions(count: number) {
       </a>
       <small>{{ order.invoice.note }}</small>
     </div>
+    <p v-else-if="order.stage === 'ready'">Готовим обновлённый счёт</p>
     <p v-else-if="order.paymentStatus === 'notIssued'">Счёт ещё не выставлен</p>
   </BaseCard>
 </template>
