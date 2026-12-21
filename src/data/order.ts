@@ -1,3 +1,4 @@
+import invoiceUrl from '../../materials/invoice-demo.pdf?url'
 import source from '../../materials/order.json'
 import type { Order, OrderItem } from '@/types/order'
 
@@ -62,6 +63,6 @@ export const initialOrder: Order = {
   stage: 'processing',
   paymentStatus: source.paymentStatus,
   payer: source.payer,
-  invoice: source.invoice,
+  invoice: { ...source.invoice, url: invoiceUrl },
   items: source.items.map(readItem),
 }

@@ -1,0 +1,56 @@
+:root {
+  --ink: #101528;
+  --muted: #505a70;
+  --blue: #123fee;
+  --blue-hover: #082bbd;
+  --border: #d7ddea;
+  --radius: 14px;
+  --inset: clamp(16px, 2.2vw, 28px);
+  --gap: clamp(14px, 2vw, 24px);
+  font:
+    100%/1.5 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fafbfe;
+  font-variant-numeric: tabular-nums;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+dl,
+dd,
+ol {
+  margin: 0;
+}
+h1,
+h2 {
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(1.65rem, 4vw, 2.75rem);
+}
+h2 {
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+}
+button,
+summary {
+  cursor: pointer;
+  font: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1200px, 100% - 2 * var(--inset));
+  margin-inline: auto;
+}
