@@ -1,6 +1,15 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import source from '../materials/order.json' with { type: 'json' }
+
+async function checkInvoice(page: Page, path: string) {
+  const filename = path.split('/').pop()
+  const pending = page.waitForEvent('download')
+  await page.getByRole('link', { name: /Скачать счёт/ }).click()
+  const download = await pending
+  expect(download.suggestedFilename()).toBe(filename)
+  expect((await readFile(await download.path())).equals(await readFile(path))).toBe(true)
+}
 
 test('открывается заявка без горизонтальной прокрутки', async ({ page }) => {
   await page.goto('/')
@@ -19,13 +28,7 @@ test('показывает этапы и реквизиты, скачивает 
   for (const value of [name, inn, kpp, address, email]) {
     await expect(page.getByText(value, { exact: true })).toBeVisible()
   }
-  const pending = page.waitForEvent('download')
-  await page.getByRole('link', { name: /Скачать счёт/ }).click()
-  const download = await pending
-  expect(download.suggestedFilename()).toBe('invoice-demo.pdf')
-  expect(
-    (await readFile(await download.path())).equals(await readFile('materials/invoice-demo.pdf')),
-  ).toBe(true)
+  await checkInvoice(page, 'materials/invoice-demo.pdf')
 })
 
 test('все позиции соответствуют заявке и предложению поставщика', async ({ page }) => {
@@ -128,20 +131,20 @@ test('демо меняет предложение и доступность с�
   await expect(rows.last()).toContainText('DEMO-010')
   await expect(rows.last()).toContainText('5 800 ₽')
   await expect(page.getByText('137 586 ₽')).toBeVisible()
-  await expect(page.getByText('Готовим обновлённый счёт')).toBeVisible()
-  await expect(pdf).toHaveCount(0)
+  await expect(page.getByText('Не оплачен', { exact: true })).toBeVisible()
+  await checkInvoice(page, 'src/assets/invoice-complete.pdf')
 
   await demo.selectOption('approved')
   await page.reload()
-  await expect(page.getByText('Оплачено', { exact: true })).toBeVisible()
+  await expect(page.getByText('Оплачен', { exact: true })).toBeVisible()
   await expect(page.getByText('137 586 ₽')).toBeVisible()
-  await expect(pdf).toHaveCount(0)
+  await checkInvoice(page, 'src/assets/invoice-complete.pdf')
   await page.goBack()
   await expect(demo).toHaveValue('ready')
   await page.goForward()
   await expect(demo).toHaveValue('approved')
   await demo.selectOption('processing')
-  await expect(pdf).toBeVisible()
+  await checkInvoice(page, 'materials/invoice-demo.pdf')
   await expect(page.getByText('131 786 ₽')).toBeVisible()
   await expect(rows.last()).toContainText('Ожидает подбора')
 })

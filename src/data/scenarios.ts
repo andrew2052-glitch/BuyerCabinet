@@ -1,5 +1,6 @@
+import completeInvoiceUrl from '@/assets/invoice-complete.pdf?url'
 import { initialOrder } from './order'
-import type { Order, OrderItem, ProcessingStage } from '@/types/order'
+import type { Invoice, Order, OrderItem, ProcessingStage } from '@/types/order'
 
 const requested = initialOrder.items.map<OrderItem>(({ id, clientName, quantity, unit }) => ({
   id,
@@ -29,6 +30,14 @@ const complete = initialOrder.items.map<OrderItem>((item) => {
   }
 })
 
+const completeInvoice: Invoice = {
+  number: 'DEMO-853933-2',
+  filename: 'invoice-complete.pdf',
+  url: completeInvoiceUrl,
+  isTraining: true,
+  note: 'Учебный счёт. Не для реальных платежей.',
+}
+
 export const scenarios: Record<ProcessingStage, Order> = {
   received: {
     ...initialOrder,
@@ -41,15 +50,15 @@ export const scenarios: Record<ProcessingStage, Order> = {
   ready: {
     ...initialOrder,
     stage: 'ready',
-    paymentStatus: 'notIssued',
-    invoice: null,
+    paymentStatus: 'unpaid',
+    invoice: completeInvoice,
     items: complete,
   },
   approved: {
     ...initialOrder,
     stage: 'approved',
     paymentStatus: 'paid',
-    invoice: null,
+    invoice: completeInvoice,
     items: complete,
   },
 }
