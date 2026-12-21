@@ -1,0 +1,28 @@
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - '127.0.0.1:5173:5173'
+    volumes:
+      - .:/app
+      - /app/node_modules
+  web:
+    build: .
+    ports:
+      - '127.0.0.1:8080:80'
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1/']
+      interval: 2s
+      timeout: 3s
+      retries: 10
+  e2e:
+    build:
+      context: .
+      target: e2e
+    depends_on:
+      web:
+        condition: service_healthy
+    init: true
+    shm_size: 1gb
